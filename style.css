@@ -440,11 +440,9 @@ body.compacto .hero h1, body.compacto .tagline { display: none; }
 .entrada .camera { position: absolute; inset: 0; will-change: transform; }
 .entrada svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .entrada .paisagem { display: none; }
-.entrada-titulo { display: none !important; }
 @media (min-aspect-ratio: 1/1) {
   .entrada .retrato { display: none; }
   .entrada .paisagem { display: block; }
-  .entrada-titulo { display: flex !important; }
 }
 .svg-txt { font-family: 'Nunito', sans-serif; font-weight: 800; }
 .entrada .folha-e, .entrada .folha-d { transform-box: fill-box; }
@@ -454,20 +452,6 @@ body.compacto .hero h1, body.compacto .tagline { display: none; }
 .entrada .p1 { animation: piscaLuz 1.5s ease-in-out infinite alternate; }
 .entrada .p2 { animation: piscaLuz 1.9s .4s ease-in-out infinite alternate; }
 .entrada .p3 { animation: piscaLuz 1.3s .2s ease-in-out infinite alternate; }
-.entrada-titulo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 9vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
-  pointer-events: none;
-}
-.entrada-titulo span { font-weight: 800; font-size: .9rem; letter-spacing: .2em; color: var(--azul-claro); }
-.entrada-titulo strong { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; font-size: clamp(3rem, 12vw, 5rem); line-height: 1; color: var(--amarelo); }
 .entrada-pular {
   position: absolute;
   top: 14px;
@@ -486,7 +470,7 @@ body.compacto .hero h1, body.compacto .tagline { display: none; }
 .entrada.rodando .luz { animation: acendeLuz .7s 1.45s ease-out forwards; }
 .entrada.rodando .macanetas { animation: someEntrada .2s 1.1s ease forwards; }
 .entrada.rodando .camera { animation: zoomPorta 1.1s 2.1s cubic-bezier(.6, 0, .9, .4) forwards; }
-.entrada.rodando .entrada-titulo, .entrada.rodando .titulo-svg { animation: someEntrada .5s 1.7s ease forwards; }
+.entrada.rodando .titulo-svg { animation: someEntrada .5s 1.7s ease forwards; }
 .entrada.rodando { animation: someEntrada .5s 2.9s ease forwards; }
 .entrada.saindo { animation: someEntrada .3s ease forwards; }
 html.entrando body { overflow: hidden; }

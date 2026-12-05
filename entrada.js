@@ -12,7 +12,11 @@
     sessionStorage.setItem('chococulto:entrada', '1');
   } catch { /* navegação privada sem storage: mostra sempre */ }
 
-  if (reduzir || jaViu) {
+  // Se o estilo novo ainda não chegou (cache antigo), a animação ficaria
+  // quebrada: melhor pular direto para o site.
+  const semEstilo = getComputedStyle(el).position !== 'fixed';
+
+  if (reduzir || jaViu || semEstilo) {
     el.remove();
     return;
   }

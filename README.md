@@ -1,6 +1,6 @@
 # 🍫 Chococulto
 
-Sorteio de **amigo oculto de chocolate** que roda inteiro no navegador e fica hospedado no GitHub Pages.
+Sorteio de **amigo oculto de chocolate** dos ex-alunos do **Planeta EASY** 🎄, que roda inteiro no navegador e fica hospedado no GitHub Pages.
 
 ## Como usar
 

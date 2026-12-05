@@ -268,7 +268,7 @@
     });
 
     function preencher(t) {
-      $('#evento').value = t.evento || 'Chococulto';
+      $('#evento').value = t.evento || 'Chococulto Planeta EASY';
       $('#data').value = t.data || '';
       $('#valor').value = t.valor || '';
       $('#nomes').value = t.nomes || '';

@@ -3,21 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chococulto 🍫</title>
+  <title>Chococulto · Planeta EASY 🍫</title>
   <meta name="description" content="Amigo oculto de chocolate: toque no seu nome, digite seu PIN e descubra quem você tirou.">
-  <meta name="theme-color" content="#2a170e">
+  <meta name="theme-color" content="#2b3990">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍫</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="telhado" aria-hidden="true"><div class="pingentes" id="pingentes"></div></div>
+
   <main class="wrap">
     <header class="hero">
-      <div class="logo" aria-hidden="true">🍫</div>
-      <h1>Chococulto</h1>
-      <p class="tagline" id="tagline" hidden>O amigo oculto mais doce do ano. Sorteie aqui e mande um link só para o grupo inteiro.</p>
+      <svg class="logo-easy" viewBox="0 -44 540 280" role="img" aria-label="Planeta EASY">
+        <defs><clipPath id="globoClip"><circle r="56"/></clipPath></defs>
+        <text x="10" y="110" class="logo-planeta">Planeta</text>
+        <g fill="none" stroke="#2B3990" stroke-width="19" transform="translate(10 132)">
+          <path d="M100 19 H30 Q9.5 19 9.5 40 V60 Q9.5 81 30 81 H100 M18 50 H92"/>
+          <path d="M124.5 90.5 V45 Q124.5 19 150 19 H190 Q215.5 19 215.5 45 V90.5 M124.5 56 H215.5"/>
+          <path d="M330 19 H258 Q239 19 239 34.5 Q239 50 258 50 H311 Q330.5 50 330.5 65.5 Q330.5 81 311 81 H232"/>
+          <path d="M354.5 9.5 V28 Q354.5 52 380 52 H412 Q437.5 52 437.5 28 V9.5 M396 52 V90.5"/>
+        </g>
+        <g transform="translate(406 62)">
+          <circle r="56" fill="#41A8E3"/>
+          <g clip-path="url(#globoClip)">
+            <g fill="#F6E33B" stroke="#1E2766" stroke-width="2.5" stroke-linejoin="round">
+              <path d="M-38 -34 C-24 -44 -6 -40 -4 -28 C-2 -16 -14 -12 -12 -2 C-10 8 2 12 0 26 C-2 38 -12 46 -16 38 C-20 28 -16 18 -24 10 C-32 2 -44 -2 -44 -14 C-44 -24 -42 -30 -38 -34 Z"/>
+              <path d="M18 -30 C28 -36 42 -28 44 -16 C46 -2 36 2 36 14 C36 26 26 34 22 26 C18 16 24 6 18 -2 C12 -10 10 -22 18 -30 Z"/>
+              <path d="M30 34 C38 30 46 36 42 44 C38 50 30 46 30 34 Z"/>
+            </g>
+            <g fill="none" stroke="#1E2766" stroke-width="2" opacity=".8">
+              <ellipse rx="22" ry="56"/><ellipse rx="42" ry="56"/><path d="M0 -56 V56 M-56 0 H56 M-52 -26 Q0 -14 52 -26 M-52 26 Q0 38 52 26"/>
+            </g>
+          </g>
+          <circle r="56" fill="none" stroke="#1E2766" stroke-width="4"/>
+          <g class="gorro" transform="rotate(-16) translate(2 -48)" stroke="#1E2766" stroke-width="3" stroke-linejoin="round">
+            <path fill="#D62828" d="M-46 2 C-40 -40 -6 -72 30 -64 C54 -58 70 -40 74 -16 C62 -28 50 -32 40 -24 C42 -14 44 -6 46 2 Z"/>
+            <path fill="none" stroke="#9E1B1B" stroke-width="5" opacity=".55" d="M-20 -8 C-14 -34 4 -52 26 -54"/>
+            <rect x="-56" y="-6" width="110" height="24" rx="12" fill="#fff"/>
+            <circle cx="76" cy="-12" r="12" fill="#fff"/>
+          </g>
+        </g>
+      </svg>
+      <h1>Chococulto <span aria-hidden="true">🍫</span></h1>
+      <p class="tagline" id="tagline" hidden>O amigo oculto de chocolate dos ex-alunos do Planeta EASY. Sorteie aqui e mande um link só para o grupo inteiro.</p>
     </header>
 
     <!-- ================= ORGANIZADOR ================= -->
@@ -25,7 +56,7 @@
       <form id="form" novalidate>
         <label class="field">
           <span>Nome do evento</span>
-          <input id="evento" type="text" value="Chococulto" maxlength="60" autocomplete="off">
+          <input id="evento" type="text" value="Chococulto Planeta EASY" maxlength="60" autocomplete="off">
         </label>
 
         <div class="row">
@@ -110,7 +141,7 @@
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
         <div class="papel"></div>
-        <div class="rotulo"><span>Chococulto</span><small>só abra se for você</small></div>
+        <div class="rotulo"><small>Planeta EASY</small><span>Chococulto</span><small>só abra se for você</small></div>
       </div>
 
       <div id="antes">
@@ -139,12 +170,14 @@
       <a class="btn" href="./">Organizar um Chococulto</a>
     </section>
 
-    <footer id="rodape">Feito com 🍫 · tudo roda no seu navegador, nenhum nome é enviado para servidor</footer>
   </main>
+
+  <footer id="rodape" class="rodape">Feito com 🍫 pelos ex-alunos · tudo roda no seu navegador, nenhum nome é enviado para servidor</footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="confete" class="confete" aria-hidden="true"></div>
   <script src="codec.js"></script>
   <script src="app.js"></script>
+  <script src="luzes.js"></script>
 </body>
 </html>

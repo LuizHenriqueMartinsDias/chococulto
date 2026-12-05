@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="style.css?v=202612051332">
+  <link rel="stylesheet" href="style.css?v=20261205133949">
 </head>
 <body>
   <!-- ================= ENTRADA ANIMADA: a escola abre a porta ================= -->
@@ -25,6 +25,7 @@
           <pattern id="telhasR" width="24" height="18" patternUnits="userSpaceOnUse"><rect width="24" height="18" fill="#6e3b28"/><path d="M0 18 Q6 8 12 18 Q18 8 24 18" fill="#5a2f1f"/><path d="M0 9 H24" stroke="#4a2618" stroke-width="1.5"/></pattern>
           <pattern id="pingentesR" width="40" height="64" patternUnits="userSpaceOnUse"><rect x="5" width="3" height="44" rx="1.5" fill="url(#gotaR)"/><rect x="18" width="3" height="60" rx="1.5" fill="url(#gotaR)"/><rect x="31" width="3" height="30" rx="1.5" fill="url(#gotaR)"/></pattern>
           <clipPath id="emblemaR"><circle r="18"/></clipPath>
+          <linearGradient id="feixeR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffc94a" stop-opacity="0"/></linearGradient>
         </defs>
         <rect x="-400" y="-400" width="1190" height="1644" fill="url(#ceuR)"/>
         <g fill="#fff7d1"><circle cx="40" cy="60" r="1.6"/><circle cx="120" cy="240" r="1.2"/><circle cx="300" cy="80" r="1.8"/><circle cx="350" cy="230" r="1.3"/><circle cx="210" cy="40" r="1.2"/><circle cx="70" cy="200" r="1.4"/></g>
@@ -54,16 +55,16 @@
         </g>
         <g transform="translate(138 452)">
           <rect class="porta" width="114" height="256" fill="#1f6fb2"/>
-          <rect x="8" y="6" width="98" height="250" fill="#2b1d10"/>
-          <rect class="luz" x="8" y="6" width="98" height="250" fill="url(#dentroR)"/>
-          <g class="folha-e"><rect x="8" y="6" width="49" height="250" fill="#2a7fc4" stroke="#17578c" stroke-width="3"/><circle cx="50" cy="136" r="3.5" fill="#e9d38a"/></g>
-          <g class="folha-d"><rect x="57" y="6" width="49" height="250" fill="#2a7fc4" stroke="#17578c" stroke-width="3"/><circle cx="64" cy="136" r="3.5" fill="#e9d38a"/></g>
+          <rect x="8" y="6" width="98" height="250" fill="url(#dentroR)"/>
+          <g class="folha-e"><rect x="8" y="6" width="49" height="250" fill="#2a7fc4" stroke="#17578c" stroke-width="3"/></g>
+          <g class="folha-d"><rect x="57" y="6" width="49" height="250" fill="#2a7fc4" stroke="#17578c" stroke-width="3"/></g>
+          <g class="macanetas" fill="#e9d38a"><circle cx="50" cy="136" r="3.5"/><circle cx="64" cy="136" r="3.5"/></g>
           <g fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 36"><path class="p1" d="M-4 260 V-4 H118 V260" stroke="#b26bff"/><path class="p2" d="M-4 260 V-4 H118 V260" stroke="#ff4b4b" stroke-dashoffset="-12"/><path class="p3" d="M-4 260 V-4 H118 V260" stroke="#35e07a" stroke-dashoffset="-24"/></g>
         </g>
         <rect x="-210" y="382" width="810" height="64" fill="url(#pingentesR)"/>
         <rect x="-200" y="708" width="790" height="20" fill="#1f6fb2"/>
         <rect x="-200" y="728" width="790" height="520" fill="#3b3a40"/>
-        <ellipse class="luz" cx="195" cy="752" rx="96" ry="26" fill="#ffe7a0" fill-opacity=".6"/>
+        <polygon class="luz" points="146,728 244,728 330,844 60,844" fill="url(#feixeR)"/>
       </svg>
 
       <svg class="paisagem" aria-hidden="true" viewBox="0 -220 1400 860" preserveAspectRatio="xMidYMid slice">
@@ -75,6 +76,7 @@
           <pattern id="telhasP" width="24" height="18" patternUnits="userSpaceOnUse"><rect width="24" height="18" fill="#6e3b28"/><path d="M0 18 Q6 8 12 18 Q18 8 24 18" fill="#5a2f1f"/><path d="M0 9 H24" stroke="#4a2618" stroke-width="1.5"/></pattern>
           <pattern id="pingentesP" width="64" height="70" patternUnits="userSpaceOnUse"><rect x="6" width="3" height="46" rx="1.5" fill="url(#gotaP)"/><rect x="22" width="3" height="66" rx="1.5" fill="url(#gotaP)"/><rect x="38" width="3" height="34" rx="1.5" fill="url(#gotaP)"/><rect x="54" width="3" height="56" rx="1.5" fill="url(#gotaP)"/></pattern>
           <clipPath id="emblemaP"><circle r="26"/></clipPath>
+          <linearGradient id="feixeP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffc94a" stop-opacity="0"/></linearGradient>
           <g id="janelaP">
             <rect width="130" height="182" rx="3" fill="#1f6fb2"/><rect x="11" y="11" width="108" height="160" fill="#155386"/><rect x="17" y="34" width="96" height="132" fill="#eef2f5"/>
             <rect x="23" y="40" width="40" height="27" fill="#2a4f7a"/><rect x="67" y="40" width="40" height="27" fill="#2a4f7a"/><rect x="23" y="71" width="40" height="27" fill="#2a4f7a"/><rect x="67" y="71" width="40" height="27" fill="#2a4f7a"/>
@@ -109,10 +111,10 @@
         <use href="#janelaP" x="110" y="300"/><use href="#janelaP" x="300" y="300"/>
         <g transform="translate(500 282)">
           <rect class="porta" width="118" height="262" fill="#1f6fb2"/>
-          <rect x="10" y="10" width="98" height="252" fill="#2b1d10"/>
-          <rect class="luz" x="10" y="10" width="98" height="252" fill="url(#dentroP)"/>
-          <g class="folha-e"><rect x="10" y="10" width="49" height="252" fill="#2a7fc4" stroke="#17578c" stroke-width="3"/><circle cx="52" cy="140" r="4" fill="#e9d38a"/></g>
-          <g class="folha-d"><rect x="59" y="10" width="49" height="252" fill="#2a7fc4" stroke="#17578c" stroke-width="3"/><circle cx="66" cy="140" r="4" fill="#e9d38a"/></g>
+          <rect x="10" y="10" width="98" height="252" fill="url(#dentroP)"/>
+          <g class="folha-e"><rect x="10" y="10" width="49" height="252" fill="#2a7fc4" stroke="#17578c" stroke-width="3"/></g>
+          <g class="folha-d"><rect x="59" y="10" width="49" height="252" fill="#2a7fc4" stroke="#17578c" stroke-width="3"/></g>
+          <g class="macanetas" fill="#e9d38a"><circle cx="52" cy="140" r="4"/><circle cx="66" cy="140" r="4"/></g>
           <g fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 48"><path class="p1" d="M-5 267 V-5 H123 V267" stroke="#b26bff"/><path class="p2" d="M-5 267 V-5 H123 V267" stroke="#ff4b4b" stroke-dashoffset="-16"/><path class="p3" d="M-5 267 V-5 H123 V267" stroke="#35e07a" stroke-dashoffset="-32"/></g>
         </g>
         <g transform="translate(690 350)">
@@ -123,7 +125,7 @@
         <rect x="16" y="192" width="1368" height="72" fill="url(#pingentesP)"/>
         <rect x="16" y="514" width="1368" height="30" fill="#1f6fb2"/>
         <rect x="-600" y="544" width="2600" height="700" fill="#3b3a40"/>
-        <ellipse class="luz" cx="559" cy="566" rx="130" ry="20" fill="#ffe7a0" fill-opacity=".55"/>
+        <polygon class="luz" points="510,544 608,544 700,640 418,640" fill="url(#feixeP)"/>
       </svg>
     </div>
     <div class="entrada-titulo" aria-hidden="true">
@@ -132,7 +134,7 @@
     </div>
     <button id="pular" class="entrada-pular" type="button">Pular</button>
   </div>
-  <script src="entrada.js?v=202612051332"></script>
+  <script src="entrada.js?v=20261205133949"></script>
 
   <div class="telhado" aria-hidden="true"><div class="pingentes" id="pingentes"></div></div>
 
@@ -300,8 +302,8 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="confete" class="confete" aria-hidden="true"></div>
-  <script src="codec.js?v=202612051332"></script>
-  <script src="app.js?v=202612051332"></script>
-  <script src="luzes.js?v=202612051332"></script>
+  <script src="codec.js?v=20261205133949"></script>
+  <script src="app.js?v=20261205133949"></script>
+  <script src="luzes.js?v=20261205133949"></script>
 </body>
 </html>

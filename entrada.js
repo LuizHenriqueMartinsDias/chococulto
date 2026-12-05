@@ -1,5 +1,8 @@
 // Entrada animada: a fachada da escola à noite, a porta abre,
 // a câmera entra por ela e o site aparece. Uma vez por aba.
+//
+// No celular (tela em pé) a escola começa inteira na tela e a câmera
+// primeiro se aproxima da porta; no computador ela já começa grande.
 (() => {
   const el = document.getElementById('entrada');
   if (!el) return;
@@ -22,32 +25,83 @@
   }
 
   raiz.classList.add('entrando');
-  let fim;
+  const timers = [];
+  const depois = (s, fn) => timers.push(setTimeout(fn, s * 1000));
+  const camera = el.querySelector('.camera');
+  const svg = el.querySelector('svg');
 
   function terminar(rapido) {
-    clearTimeout(fim);
+    timers.forEach(clearTimeout);
     raiz.classList.remove('entrando');
+    raiz.style.removeProperty('--entra-site');
     if (!rapido) return el.remove();
     el.classList.add('saindo');
     setTimeout(() => el.remove(), 300);
   }
 
+  // Congela o pisca-pisca enquanto a câmera se move: o navegador só
+  // amplia a imagem pronta em vez de redesenhar tudo a cada quadro.
+  function congelar(sim) {
+    el.classList.toggle('zoom', sim);
+    if (sim) svg.pauseAnimations?.();
+    else svg.unpauseAnimations?.();
+  }
+
+  const mover = (de, para, inicio, duracao, curva) =>
+    camera.animate([{ transform: de }, { transform: para }], {
+      duration: duracao * 1000,
+      delay: inicio * 1000,
+      easing: curva,
+      fill: 'forwards',
+    });
+
   function comecar() {
-    // A câmera dá zoom exatamente na porta do desenho que está na tela.
-    const svg = [...el.querySelectorAll('svg')].find((s) => s.getBoundingClientRect().width > 0);
-    const porta = svg && svg.querySelector('.porta');
-    if (porta) {
-      const r = porta.getBoundingClientRect();
-      el.querySelector('.camera').style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+    const W = innerWidth;
+    const H = innerHeight;
+    const r = svg.querySelector('.porta').getBoundingClientRect();
+    const c = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    const celular = W < H;
+
+    // Posição da câmera: leva o centro da porta até o ponto `alvo`, ampliado `s` vezes.
+    const posicao = (s, alvo) => `translate(${alvo.x - s * c.x}px, ${alvo.y - s * c.y}px) scale(${s})`;
+    const inicio = posicao(1, c);
+
+    let t;
+    if (celular) {
+      // Aproxima até a porta ocupar ~32% da largura da tela, um pouco abaixo do meio.
+      const s1 = (0.32 * W) / r.width;
+      const alvo = { x: W / 2, y: H * 0.56 };
+      const ctm = svg.getScreenCTM();
+      const t0 = performance.now();
+      t = { aproxima: 0.9, abre: 2.3, zoom: 3.3, titulo: 0.6, sai: 4.1 };
+      const anda = mover(inicio, posicao(s1, alvo), t.aproxima, 1.3, 'cubic-bezier(.45, 0, .25, 1)');
+      // No celular as luzes ficam acesas paradas: piscar a fachada inteira pesa demais.
+      congelar(true);
+      anda.finished.then(() => {
+        // Chegou perto: em vez de manter a imagem ampliada (pesada para o
+        // celular redesenhar), redesenha só o pedaço visível no tamanho da tela.
+        const tx = alvo.x - s1 * c.x;
+        const ty = alvo.y - s1 * c.y;
+        const k = s1 * ctm.a;
+        svg.setAttribute('viewBox', `${(-tx / s1 - ctm.e) / ctm.a} ${(-ty / s1 - ctm.f) / ctm.d} ${W / k} ${H / k}`);
+        anda.cancel();
+        const r2 = svg.querySelector('.porta').getBoundingClientRect();
+        const c2 = { x: r2.left + r2.width / 2, y: r2.top + r2.height / 2 };
+        const falta = Math.max(0, t.zoom - (performance.now() - t0) / 1000);
+        mover('translate(0px, 0px) scale(1)', `translate(${-8 * c2.x}px, ${-8 * c2.y}px) scale(9)`, falta, 1.1, 'cubic-bezier(.6, 0, .9, .4)');
+      }).catch(() => { /* pulou antes */ });
+    } else {
+      t = { abre: 1.1, zoom: 2.1, titulo: 1.7, sai: 2.9 };
+      mover(inicio, posicao(9, c), t.zoom, 1.1, 'cubic-bezier(.6, 0, .9, .4)');
     }
+
+    el.style.setProperty('--abre', t.abre + 's');
+    el.style.setProperty('--titulo', t.titulo + 's');
+    el.style.setProperty('--sai', t.sai + 's');
+    raiz.style.setProperty('--entra-site', t.sai - 0.1 + 's');
     el.classList.add('rodando');
-    // Na hora do zoom o desenho para de piscar: assim o navegador só
-    // amplia a imagem pronta em vez de redesenhar tudo a cada quadro.
-    setTimeout(() => {
-      el.classList.add('zoom');
-      el.querySelectorAll('svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
-    }, 2050);
-    fim = setTimeout(() => terminar(false), 3800);
+    depois(t.zoom - 0.05, () => congelar(true));
+    depois(t.sai + 0.9, () => terminar(false));
   }
 
   document.getElementById('pular').addEventListener('click', () => terminar(true));

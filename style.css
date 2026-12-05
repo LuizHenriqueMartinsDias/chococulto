@@ -436,13 +436,26 @@ body.compacto .logo-easy { width: min(170px, 50%); }
 body.compacto .hero h1, body.compacto .tagline { display: none; }
 
 /* ---------- entrada animada: a escola abre a porta ---------- */
-.entrada { position: fixed; inset: 0; z-index: 100; background: #0b0f2b; overflow: hidden; }
-.entrada .camera { position: absolute; inset: 0; will-change: transform; }
+.entrada { position: fixed; inset: 0; z-index: 100; background: #0b0f2b; overflow: hidden; --abre: 1.1s; --titulo: 1.7s; --sai: 2.9s; }
+.entrada .camera { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
 .entrada svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.entrada .paisagem { display: none; }
-@media (min-aspect-ratio: 1/1) {
-  .entrada .retrato { display: none; }
-  .entrada .paisagem { display: block; }
+.titulo-cel {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15vh;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  pointer-events: none;
+}
+.titulo-cel span { font-weight: 800; font-size: .85rem; letter-spacing: .22em; color: var(--azul-claro); }
+.titulo-cel strong { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; font-size: clamp(2.8rem, 14vw, 4rem); line-height: 1; color: var(--amarelo); }
+@media (max-aspect-ratio: 1/1) {
+  .titulo-cel { display: flex; }
+  .entrada .titulo-svg { display: none; }
 }
 .svg-txt { font-family: 'Nunito', sans-serif; font-weight: 800; }
 .entrada .folha-e, .entrada .folha-d { transform-box: fill-box; }
@@ -466,20 +479,18 @@ body.compacto .hero h1, body.compacto .tagline { display: none; }
   font: 800 .9rem 'Nunito', sans-serif;
   cursor: pointer;
 }
-.entrada.rodando .folha-e, .entrada.rodando .folha-d { animation: abrePorta 1s 1.1s ease-in-out forwards; }
-.entrada.rodando .luz { animation: acendeLuz .7s 1.45s ease-out forwards; }
-.entrada.rodando .macanetas { animation: someEntrada .2s 1.1s ease forwards; }
-.entrada.rodando .camera { animation: zoomPorta 1.1s 2.1s cubic-bezier(.6, 0, .9, .4) forwards; }
-.entrada.rodando .titulo-svg { animation: someEntrada .5s 1.7s ease forwards; }
-.entrada.rodando { animation: someEntrada .5s 2.9s ease forwards; }
+.entrada.rodando .folha-e, .entrada.rodando .folha-d { animation: abrePorta 1s var(--abre) ease-in-out forwards; }
+.entrada.rodando .luz { animation: acendeLuz .7s calc(var(--abre) + .35s) ease-out forwards; }
+.entrada.rodando .macanetas { animation: someEntrada .2s var(--abre) ease forwards; }
+.entrada.rodando .titulo-svg, .entrada.rodando .titulo-cel { animation: someEntrada .5s var(--titulo) ease forwards; }
+.entrada.rodando { animation: someEntrada .5s var(--sai) ease forwards; }
 .entrada.saindo { animation: someEntrada .3s ease forwards; }
 html.entrando body { overflow: hidden; }
 .entrada.zoom .p1, .entrada.zoom .p2, .entrada.zoom .p3 { animation-play-state: paused; }
 html.entrando .luzes i, html.entrando .pingentes i { animation-play-state: paused; }
-html.entrando .wrap, html.entrando .telhado { animation: entraSite .9s 2.8s ease-out both; }
+html.entrando .wrap, html.entrando .telhado { animation: entraSite .9s var(--entra-site, 2.8s) ease-out both; }
 @keyframes abrePorta { to { transform: scaleX(.12); } }
 @keyframes acendeLuz { to { opacity: 1; } }
-@keyframes zoomPorta { to { transform: scale(9); } }
 @keyframes someEntrada { to { opacity: 0; visibility: hidden; } }
 @keyframes entraSite { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
 @keyframes piscaLuz { from { opacity: .35; } to { opacity: 1; } }

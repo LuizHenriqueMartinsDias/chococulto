@@ -31,6 +31,21 @@
   if (innerWidth < innerHeight) {
     el.querySelector('svg').setAttribute('viewBox', '121.5 -72 875 494');
   }
+
+  // Quebra os títulos em letras para eles se escreverem uma a uma.
+  el.querySelectorAll('.escrever').forEach((alvo) => {
+    const svgNS = alvo instanceof SVGElement ? 'http://www.w3.org/2000/svg' : null;
+    const letras = [...alvo.textContent];
+    alvo.textContent = '';
+    letras.forEach((ch, i) => {
+      const l = svgNS ? document.createElementNS(svgNS, 'tspan') : document.createElement('span');
+      l.setAttribute('class', 'letra');
+      l.style.setProperty('--i', i);
+      l.textContent = ch;
+      alvo.append(l);
+    });
+  });
+
   const timers = [];
   const depois = (s, fn) => timers.push(setTimeout(fn, s * 1000));
   const camera = el.querySelector('.camera');
@@ -79,8 +94,8 @@
       const alvo = { x: W / 2, y: H * 0.56 };
       const ctm = svg.getScreenCTM();
       const t0 = performance.now();
-      t = { aproxima: 0.9, abre: 2.3, zoom: 3.3, titulo: 0.6, sai: 4.1 };
-      const anda = mover(inicio, posicao(s1, alvo), t.aproxima, 1.3, 'cubic-bezier(.45, 0, .25, 1)');
+      t = { aproxima: 3.7, abre: 5, zoom: 6, titulo: 3.8, sai: 6.8 };
+      const anda = mover(inicio, posicao(s1, alvo), t.aproxima, 1.2, 'cubic-bezier(.45, 0, .25, 1)');
       // No celular as luzes ficam acesas paradas: piscar a fachada inteira pesa demais.
       congelar(true);
       anda.finished.then(() => {
@@ -97,7 +112,7 @@
         mover('translate(0px, 0px) scale(1)', `translate(${-8 * c2.x}px, ${-8 * c2.y}px) scale(9)`, falta, 1.1, 'cubic-bezier(.6, 0, .9, .4)');
       }).catch(() => { /* pulou antes */ });
     } else {
-      t = { abre: 1.1, zoom: 2.1, titulo: 1.7, sai: 2.9 };
+      t = { abre: 4.1, zoom: 5.1, titulo: 3.8, sai: 5.9 };
       mover(inicio, posicao(9, c), t.zoom, 1.1, 'cubic-bezier(.6, 0, .9, .4)');
     }
 

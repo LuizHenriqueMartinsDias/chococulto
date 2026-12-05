@@ -1,42 +1,75 @@
-// Codifica o resultado de cada pessoa dentro do próprio link (depois do #).
-// Não é criptografia forte: só embaralha o texto para ninguém ver o nome
-// do amigo oculto "sem querer" olhando o link. Tudo fica no navegador.
+// Tudo que o sorteio precisa vai dentro do link do grupo (depois do #).
+// Os nomes ficam visíveis (cada um precisa achar o seu), mas quem cada
+// pessoa tirou fica trancado com AES-GCM usando o PIN dela.
+// Um PIN de 4 dígitos não é segurança de banco: serve para evitar
+// espiadas, não para resistir a alguém determinado com conhecimento técnico.
 const Codec = (() => {
-  const VERSAO = 1;
-  const CHAVE = new TextEncoder().encode('chococulto\u{1F36B}segredo');
+  const enc = new TextEncoder();
+  const dec = new TextDecoder('utf-8', { fatal: true });
+  const VERSAO = '1';
+  const ITERACOES = 150000;
 
-  const mascarar = (bytes, sal) =>
-    bytes.map((b, i) => b ^ CHAVE[i % CHAVE.length] ^ sal[i % sal.length] ^ ((i * 73 + 41) & 255));
-
-  function paraBase64url(u8) {
+  function b64(u8) {
     let s = '';
     for (const b of u8) s += String.fromCharCode(b);
     return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
-  function deBase64url(str) {
+  function deB64(str) {
     let s = str.replace(/-/g, '+').replace(/_/g, '/');
     while (s.length % 4) s += '=';
     return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   }
 
-  function encode(obj) {
-    const sal = crypto.getRandomValues(new Uint8Array(4));
-    const dados = mascarar(new TextEncoder().encode(JSON.stringify(obj)), sal);
-    const out = new Uint8Array(5 + dados.length);
-    out[0] = VERSAO;
-    out.set(sal, 1);
-    out.set(dados, 5);
-    return paraBase64url(out);
+  async function chave(pin, sal, i) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(pin), 'PBKDF2', false, ['deriveKey']);
+    const salPessoa = new Uint8Array(sal.length + 1);
+    salPessoa.set(sal);
+    salPessoa[sal.length] = i;
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salPessoa, iterations: ITERACOES, hash: 'SHA-256' },
+      base,
+      { name: 'AES-GCM', length: 128 },
+      false,
+      ['encrypt', 'decrypt'],
+    );
   }
 
-  function decode(str) {
+  // Tranca o índice (na lista de nomes) de quem a pessoa i tirou.
+  async function trancar(pin, sal, i, alvo) {
+    const k = await chave(pin, sal, i);
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new Uint8Array([alvo])));
+    const caixa = new Uint8Array(iv.length + ct.length);
+    caixa.set(iv);
+    caixa.set(ct, iv.length);
+    return b64(caixa);
+  }
+
+  // Devolve o índice de quem a pessoa tirou, ou null se o PIN estiver errado.
+  async function destrancar(pin, sal, i, caixaB64) {
     try {
-      const u = deBase64url(decodeURIComponent(str.trim()));
-      if (u.length < 6 || u[0] !== VERSAO) return null;
-      const json = new TextDecoder('utf-8', { fatal: true }).decode(mascarar(u.slice(5), u.slice(1, 5)));
-      const o = JSON.parse(json);
-      return o && typeof o.n === 'string' && typeof o.a === 'string' ? o : null;
+      const caixa = deB64(caixaB64);
+      const k = await chave(pin, sal, i);
+      const pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: caixa.slice(0, 12) }, k, caixa.slice(12)));
+      return pt.length === 1 ? pt[0] : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function empacotar(grupo) {
+    return VERSAO + '.' + b64(enc.encode(JSON.stringify(grupo)));
+  }
+
+  function desempacotar(str) {
+    try {
+      const [versao, dados] = decodeURIComponent(str.trim()).split('.');
+      if (versao !== VERSAO || !dados) return null;
+      const g = JSON.parse(dec.decode(deB64(dados)));
+      const ok = g && typeof g.s === 'string' && Array.isArray(g.p) && g.p.length >= 3 &&
+        g.p.every((x) => Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'string');
+      return ok ? { ...g, sal: deB64(g.s) } : null;
     } catch {
       return null;
     }
@@ -49,7 +82,7 @@ const Codec = (() => {
     return d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
   }
 
-  return { encode, decode, formatarData };
+  return { b64, trancar, destrancar, empacotar, desempacotar, formatarData };
 })();
 
 if (typeof module !== 'undefined') module.exports = Codec;

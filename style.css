@@ -153,20 +153,22 @@ code { background: var(--creme-2); padding: 1px 6px; border-radius: 6px; font-si
   position: fixed;
   left: 50%;
   bottom: 24px;
-  transform: translate(-50%, 140%);
+  transform: translate(-50%, 200%);
+  opacity: 0;
   background: var(--cacau-900);
   color: var(--creme);
   padding: 12px 20px;
   border-radius: 999px;
   box-shadow: var(--sombra);
   font-weight: 600;
-  transition: transform .3s cubic-bezier(.2, .9, .3, 1.3);
+  transition: transform .3s cubic-bezier(.2, .9, .3, 1.3), opacity .2s;
   pointer-events: none;
   z-index: 10;
 }
-.toast.show { transform: translate(-50%, 0); }
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
 
 footer { text-align: center; color: #c9ae95; font-size: .85rem; margin-top: 26px; }
+footer a { color: var(--ouro-claro); }
 
 /* ---------- página de revelação ---------- */
 .evento {
@@ -181,7 +183,7 @@ footer { text-align: center; color: #c9ae95; font-size: .85rem; margin-top: 26px
   border-radius: 999px;
   margin: 0 0 12px;
 }
-.ola { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+.card .ola { font-size: clamp(1.8rem, 7vw, 2.4rem); }
 .nome-dono { color: var(--cacau-500); }
 .aviso {
   background: #fff3d6;
@@ -290,4 +292,51 @@ footer { text-align: center; color: #c9ae95; font-size: .85rem; margin-top: 26px
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- v2: link do grupo + PIN ---------- */
+.card h3 { font-family: 'Fraunces', Georgia, serif; font-size: 1.15rem; margin: 24px 0 8px; display: flex; align-items: center; gap: 10px; }
+.passo {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cacau-600);
+  color: var(--creme);
+  font-family: 'Nunito', sans-serif;
+  font-size: .9rem;
+  flex: none;
+}
+.grupo { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.grupo input { flex: 1; min-width: 12em; font-size: .85rem; color: var(--texto-suave); }
+
+.duo { display: flex; gap: 10px; align-items: stretch; }
+.duo .btn.big { flex: 1; width: auto; }
+
+.pin {
+  width: 7.5em;
+  text-align: center;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: .35em;
+  padding: 8px 0 8px .35em;
+  margin: 0 auto 14px;
+  display: block;
+}
+.pin::placeholder { color: #d8c3ab; }
+.pin-mini { width: 5.2em; font-size: 1.15rem; margin: 0; padding: 6px 0 6px .35em; }
+.pin-ver { font-size: 1rem; font-weight: 700; letter-spacing: .15em; }
+.pin-label { display: block; font-weight: 700; margin-bottom: 10px; }
+#naoSouEu, #sair { margin-top: 12px; }
+
+.nomes-grade { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0; }
+.nome-btn { background: #fff; border: 2px solid var(--creme-2); font-size: 1.05rem; padding: 10px 20px; }
+.nome-btn:hover { border-color: var(--ouro); filter: none; }
+
+.tremer { animation: tremer .4s ease; }
+@keyframes tremer {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
 }

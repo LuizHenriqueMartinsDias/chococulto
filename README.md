@@ -4,20 +4,23 @@ Sorteio de **amigo oculto de chocolate** que roda inteiro no navegador e fica ho
 
 ## Como usar
 
-1. Abra o site, coloque o nome do evento, a data da troca e o valor sugerido (opcionais).
-2. Escreva os participantes, um por linha.
-3. Se quiser, adicione restrições (pares que não podem se tirar, ex.: `Ana - Bruno`).
-4. Clique em **Sortear** e mande para cada pessoa **o link dela** (botão de copiar ou WhatsApp).
-5. Cada pessoa abre o próprio link, desembrulha o chocolate 🍫 e descobre quem tirou.
+**Quem organiza**
+1. Abre o site e coloca o nome do evento e os participantes. Data, valor sugerido e restrições (pares que não podem se tirar, ex.: `Ana - Bruno`) são opcionais.
+2. Confere os PINs de 4 dígitos. O site gera códigos aleatórios, mas dá para trocar por algo que a pessoa já sabe, como dia e mês do aniversário (`1503`).
+3. Clica em **Sortear**, manda **um único link no grupo** e manda o PIN de cada pessoa no privado. Quem já sabe o próprio PIN não precisa receber nada.
+
+**Quem participa**
+1. Abre o link do grupo e toca no próprio nome.
+2. Digita o PIN, desembrulha o chocolate 🍫 e descobre quem tirou.
 
 ## Como funciona
 
 - O sorteio forma uma **roda única** (A → B → C → … → A): ninguém tira a si mesmo e ninguém fica em "troca de par".
-- O resultado de cada pessoa vai **dentro do próprio link** (depois do `#`), embaralhado. Não existe servidor nem banco de dados: nenhum nome sai do navegador.
-- A tela de quem organiza não mostra quem tirou quem, então a pessoa organizadora também pode participar.
-- O sorteio fica salvo no `localStorage` do navegador para dar para voltar e terminar de mandar os links.
+- Tudo vai **dentro do link do grupo** (depois do `#`). Não existe servidor nem banco de dados: nenhum nome sai do navegador.
+- Os nomes aparecem no link, mas quem cada um tirou fica trancado com o PIN da pessoa (AES-GCM com chave derivada por PBKDF2). PIN errado não abre nada, e depois de 3 erros o site faz esperar alguns segundos.
+- A tela de quem organiza não mostra quem tirou quem. O sorteio e os PINs ficam salvos no `localStorage` para dar para voltar depois (por exemplo, se alguém esquecer o PIN).
 
-> O embaralhamento serve para evitar spoiler, não é criptografia forte: alguém com conhecimento técnico conseguiria decodificar um link. Para um amigo oculto entre amigos, é o suficiente.
+> Um PIN de 4 dígitos evita espiadas, mas não é segurança de banco: alguém com conhecimento técnico poderia testar os 10 mil PINs possíveis, e quem organiza conhece todos os PINs. Para um amigo oculto entre amigos, é o suficiente.
 
 ## Rodar localmente
 

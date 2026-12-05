@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chococulto — Sorteio</title>
+  <meta name="description" content="Sorteio de amigo oculto de chocolate. Cada participante recebe um link secreto.">
+  <meta name="theme-color" content="#2a170e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍫</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="logo" aria-hidden="true">🍫</div>
+      <h1>Chococulto</h1>
+      <p class="tagline">O amigo oculto mais doce do ano. Sorteie aqui e mande um link secreto para cada pessoa.</p>
+    </header>
+
+    <section id="setup" class="card">
+      <form id="form" novalidate>
+        <label class="field">
+          <span>Nome do evento</span>
+          <input id="evento" type="text" value="Chococulto" maxlength="60" autocomplete="off">
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Data da troca <small>(opcional)</small></span>
+            <input id="data" type="date">
+          </label>
+          <label class="field">
+            <span>Valor sugerido <small>(opcional)</small></span>
+            <input id="valor" type="text" placeholder="ex.: até R$ 30" maxlength="40" autocomplete="off">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Participantes <small>(um por linha)</small></span>
+          <textarea id="nomes" rows="8" placeholder="Ana&#10;Bruno&#10;Carla&#10;Diego" spellcheck="false"></textarea>
+          <small class="hint" id="contagem">0 participantes</small>
+        </label>
+
+        <details class="field">
+          <summary>Restrições <small>(opcional)</small></summary>
+          <p class="hint">Pares que <strong>não podem</strong> se tirar (casais, irmãos…), um por linha, separados por hífen. Ex.: <code>Ana - Bruno</code></p>
+          <textarea id="restricoes" rows="3" placeholder="Ana - Bruno" spellcheck="false"></textarea>
+        </details>
+
+        <p id="erro" class="erro" role="alert" hidden></p>
+        <button class="btn primary big" type="submit">Sortear 🍫</button>
+      </form>
+    </section>
+
+    <section id="resultado" class="card" hidden>
+      <h2>Sorteio feito! 🎉</h2>
+      <p class="hint">O resultado <strong>não aparece aqui</strong> — nem para você. Mande para cada pessoa <strong>o link dela</strong>; só ela descobre quem tirou.</p>
+      <ul id="links" class="links"></ul>
+      <p class="hint small">O sorteio fica salvo neste navegador, então dá para fechar a página e voltar depois para terminar de enviar.</p>
+      <div class="actions">
+        <button id="refazer" class="btn ghost" type="button">Fazer novo sorteio</button>
+      </div>
+    </section>
+
+    <footer>Feito com 🍫 · tudo roda no seu navegador, nenhum nome é enviado para servidor</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="codec.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

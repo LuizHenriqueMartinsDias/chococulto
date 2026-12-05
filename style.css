@@ -402,3 +402,98 @@ code { background: var(--amarelo-claro); padding: 1px 6px; border-radius: 6px; f
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- PIN em 4 caixinhas ---------- */
+.pin-caixas { position: relative; display: flex; gap: 10px; justify-content: center; width: max-content; margin: 0 auto 14px; }
+.pin-caixas span {
+  width: 52px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--azul-claro);
+  border-radius: 12px;
+  background: #fff;
+  font: 700 28px 'Fredoka', 'Nunito', sans-serif;
+  color: var(--marinho);
+  transition: border-color .15s, box-shadow .15s;
+}
+.pin-caixas span:empty::before { content: '•'; color: #b9c6e4; }
+.pin-caixas span.ativa { border-color: var(--azul); box-shadow: 0 0 0 4px rgba(31, 111, 178, .2); }
+.pin-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  padding: 0;
+  font-size: 16px;
+  caret-color: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* logo menor nas telas do PIN e do resultado */
+body.compacto .hero { margin: 18px 0 18px; }
+body.compacto .logo-easy { width: min(170px, 50%); }
+body.compacto .hero h1, body.compacto .tagline { display: none; }
+
+/* ---------- entrada animada: a escola abre a porta ---------- */
+.entrada { position: fixed; inset: 0; z-index: 100; background: #0b0f2b; overflow: hidden; }
+.entrada .camera { position: absolute; inset: 0; }
+.entrada svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.entrada .paisagem { display: none; }
+@media (min-aspect-ratio: 1/1) {
+  .entrada .retrato { display: none; }
+  .entrada .paisagem { display: block; }
+}
+.svg-txt { font-family: 'Nunito', sans-serif; font-weight: 800; }
+.entrada .folha-e, .entrada .folha-d { transform-box: fill-box; }
+.entrada .folha-e { transform-origin: left center; }
+.entrada .folha-d { transform-origin: right center; }
+.entrada .luz { opacity: 0; }
+.entrada .p1 { animation: piscaLuz 1.5s ease-in-out infinite alternate; }
+.entrada .p2 { animation: piscaLuz 1.9s .4s ease-in-out infinite alternate; }
+.entrada .p3 { animation: piscaLuz 1.3s .2s ease-in-out infinite alternate; }
+.entrada-titulo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  pointer-events: none;
+}
+.entrada-titulo span { font-weight: 800; font-size: .9rem; letter-spacing: .2em; color: var(--azul-claro); }
+.entrada-titulo strong { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 700; font-size: clamp(3rem, 12vw, 5rem); line-height: 1; color: var(--amarelo); }
+.entrada-pular {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  color: #fff;
+  font: 800 .9rem 'Nunito', sans-serif;
+  cursor: pointer;
+}
+.entrada.rodando .folha-e, .entrada.rodando .folha-d { animation: abrePorta 1s 1.1s ease-in-out forwards; }
+.entrada.rodando .luz { animation: acendeLuz .8s 1.2s ease-out forwards; }
+.entrada.rodando .camera { animation: zoomPorta 1.1s 2.1s cubic-bezier(.6, 0, .9, .4) forwards; }
+.entrada.rodando .entrada-titulo { animation: someEntrada .5s 1.7s ease forwards; }
+.entrada.rodando { animation: someEntrada .5s 2.9s ease forwards; }
+.entrada.saindo { animation: someEntrada .3s ease forwards; }
+html.entrando body { overflow: hidden; }
+html.entrando .wrap, html.entrando .telhado { animation: entraSite .9s 2.8s ease-out both; }
+@keyframes abrePorta { to { transform: scaleX(.12); } }
+@keyframes acendeLuz { to { opacity: 1; } }
+@keyframes zoomPorta { to { transform: scale(9); } }
+@keyframes someEntrada { to { opacity: 0; visibility: hidden; } }
+@keyframes entraSite { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: none; } }
+@keyframes piscaLuz { from { opacity: .35; } to { opacity: 1; } }

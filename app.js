@@ -78,6 +78,8 @@
 
   function mostrar(...ids) {
     for (const s of $$('main > section')) s.hidden = !ids.includes(s.id);
+    // Nas telas do PIN e do resultado o logo fica menor, como no canvas.
+    document.body.classList.toggle('compacto', ids.includes('palco'));
   }
 
   window.addEventListener('hashchange', () => location.reload());
@@ -319,6 +321,19 @@
     const semAnimacao = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pin = $('#pin');
     const pinErro = $('#pinErro');
+    const caixas = [...$$('.pin-caixas span')];
+
+    // As 4 caixinhas só mostram o que está no campo de verdade (invisível por cima).
+    function pintarPin() {
+      const v = pin.value;
+      const focado = document.activeElement === pin;
+      caixas.forEach((c, i) => {
+        c.textContent = v[i] || '';
+        c.classList.toggle('ativa', focado && i === Math.min(v.length, 3));
+      });
+    }
+    pin.addEventListener('focus', pintarPin);
+    pin.addEventListener('blur', pintarPin);
 
     function escolher(i) {
       atual = i;
@@ -329,6 +344,7 @@
       $('#depois').hidden = true;
       $('#abrir').disabled = false;
       pin.value = '';
+      pintarPin();
       mostrarErro(pinErro, '');
       mostrar('palco');
       window.scrollTo({ top: 0 });
@@ -347,6 +363,7 @@
 
     pin.addEventListener('input', () => {
       pin.value = pin.value.replace(/\D/g, '').slice(0, 4);
+      pintarPin();
       if (pin.value.length === 4) $('#formPin').requestSubmit();
     });
 
@@ -372,6 +389,7 @@
         erros++;
         if (erros >= 3) bloqueadoAte = Date.now() + 5000 * (erros - 2);
         pin.value = '';
+        pintarPin();
         mostrarErro(pinErro, 'PIN errado. Confira com quem organizou.');
         const form = $('#formPin');
         form.classList.remove('tremer');

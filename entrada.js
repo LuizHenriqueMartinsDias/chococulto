@@ -1,7 +1,7 @@
 // Entrada animada: a fachada da escola à noite, a porta abre,
 // a câmera entra por ela e o site aparece. Uma vez por aba.
 //
-// No celular (tela em pé) a escola começa inteira na tela e a câmera
+// No celular (tela em pé) a escola começa centrada na porta e a câmera
 // primeiro se aproxima da porta; no computador ela já começa grande.
 (() => {
   const el = document.getElementById('entrada');
@@ -25,6 +25,12 @@
   }
 
   raiz.classList.add('entrando');
+
+  // No celular a fachada inteira fica pequena demais: começa 1,6x mais perto,
+  // centrada na porta (placa inteira e ~3 janelas e meia; as pontas ficam fora).
+  if (innerWidth < innerHeight) {
+    el.querySelector('svg').setAttribute('viewBox', '121.5 -72 875 494');
+  }
   const timers = [];
   const depois = (s, fn) => timers.push(setTimeout(fn, s * 1000));
   const camera = el.querySelector('.camera');

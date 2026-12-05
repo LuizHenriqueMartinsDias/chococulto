@@ -72,14 +72,12 @@ h1, h2, h3 { font-family: 'Fredoka', 'Nunito', sans-serif; line-height: 1.1; mar
   width: 3px;
   border-radius: 2px;
   background: linear-gradient(180deg, #fffbe8 0%, #fff3c4 40%, rgba(255, 243, 196, 0) 100%);
-  background-size: 100% 220%;
   box-shadow: 0 0 6px 1px rgba(255, 170, 30, .85);
-  animation: meteoro linear infinite;
+  animation: meteoro ease-in-out infinite alternate;
 }
 @keyframes meteoro {
-  0% { background-position: 0 100%; opacity: .55; }
-  50% { opacity: 1; }
-  100% { background-position: 0 -10%; opacity: .55; }
+  from { opacity: .45; }
+  to { opacity: 1; }
 }
 
 /* ---------- cabeçalho com o logo ---------- */
@@ -120,8 +118,8 @@ h1, h2, h3 { font-family: 'Fredoka', 'Nunito', sans-serif; line-height: 1.1; mar
   animation: piscar ease-in-out infinite alternate;
 }
 @keyframes piscar {
-  0% { opacity: .35; box-shadow: 0 0 2px 0 var(--cor); }
-  100% { opacity: 1; box-shadow: 0 0 9px 3px var(--cor); }
+  0% { opacity: .35; }
+  100% { opacity: 1; }
 }
 
 /* ---------- formulário ---------- */
@@ -242,9 +240,8 @@ code { background: var(--amarelo-claro); padding: 1px 6px; border-radius: 6px; f
   font-size: .85rem;
   background: var(--azul);
   border-top: 5px solid var(--azul-escuro);
-  padding: 18px 16px 22px;
+  height: 44px;
 }
-.rodape a { color: var(--ouro-claro); font-weight: 700; }
 
 /* ---------- participante ---------- */
 .evento {
@@ -440,7 +437,7 @@ body.compacto .hero h1, body.compacto .tagline { display: none; }
 
 /* ---------- entrada animada: a escola abre a porta ---------- */
 .entrada { position: fixed; inset: 0; z-index: 100; background: #0b0f2b; overflow: hidden; }
-.entrada .camera { position: absolute; inset: 0; }
+.entrada .camera { position: absolute; inset: 0; will-change: transform; }
 .entrada svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .entrada .paisagem { display: none; }
 @media (min-aspect-ratio: 1/1) {
@@ -490,6 +487,8 @@ body.compacto .hero h1, body.compacto .tagline { display: none; }
 .entrada.rodando { animation: someEntrada .5s 2.9s ease forwards; }
 .entrada.saindo { animation: someEntrada .3s ease forwards; }
 html.entrando body { overflow: hidden; }
+.entrada.zoom .p1, .entrada.zoom .p2, .entrada.zoom .p3 { animation-play-state: paused; }
+html.entrando .luzes i, html.entrando .pingentes i { animation-play-state: paused; }
 html.entrando .wrap, html.entrando .telhado { animation: entraSite .9s 2.8s ease-out both; }
 @keyframes abrePorta { to { transform: scaleX(.12); } }
 @keyframes acendeLuz { to { opacity: 1; } }

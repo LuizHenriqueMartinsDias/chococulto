@@ -41,6 +41,12 @@
       el.querySelector('.camera').style.transformOrigin = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
     }
     el.classList.add('rodando');
+    // Na hora do zoom o desenho para de piscar: assim o navegador só
+    // amplia a imagem pronta em vez de redesenhar tudo a cada quadro.
+    setTimeout(() => {
+      el.classList.add('zoom');
+      el.querySelectorAll('svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
+    }, 2050);
     fim = setTimeout(() => terminar(false), 3800);
   }
 

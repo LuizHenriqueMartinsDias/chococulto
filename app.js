@@ -297,7 +297,6 @@
     const g = Codec.desempacotar(hash);
     if (!g) return mostrar('invalido');
 
-    $('#rodape').replaceChildren(Object.assign(el('a', null, 'Organizar outro sorteio'), { href: location.pathname }));
     document.title = `${g.e || 'Chococulto'} 🍫`;
     $$('.evento').forEach((e) => (e.textContent = g.e || 'Chococulto'));
 
